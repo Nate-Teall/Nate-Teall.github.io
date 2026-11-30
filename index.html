@@ -1,97 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Gilbert-Johnson-Keerthi Algorithm</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    body { max-width: 960px; margin: 0 auto; padding: 1rem; }
+    img { max-width: 100%; }
+    [role=tablist] { display: flex; gap: .25rem; border-bottom: 2px solid #ccc; margin-bottom: 1rem; }
+    [role=tab] { padding: .5rem 1.25rem; border: 0; background: none; font-size: 1rem; cursor: pointer; }
+    [role=tab][aria-selected=true] { border-bottom: 3px solid #1a73e8; font-weight: 600; margin-bottom: -2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+    .shapes { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .5rem; }
+    .shape { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; border: 2px solid; border-radius: 4px; margin: 0; padding: .25rem .6rem .5rem; }
+    .shape input[type=number] { width: 4.5rem; }
+    .hint { color: #555; font-size: .9rem; margin: 0 0 .5rem; }
+    #scene3d { height: 480px; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; }
+    #status { min-height: 1.5em; margin: .75rem 0 .25rem; }
+    #result { font-weight: 700; font-size: 1.25rem; min-height: 1.5em; }
+    #result.hit { color: #c62828; }
+    #result.miss { color: #2e7d32; }
+    </style>
+</head>
+<body>
 <h1>The Gilbert-Johnson-Keerthi Algorithm</h1>
 <h2>Linear Time Collision Detection of Convex Polygons</h2>
 
-<br/>
+  <div role="tablist">
+    <button role="tab" id="tab-description" aria-selected="true">Description</button>
+    <button role="tab" id="tab-2d" aria-selected="false">2D Demo</button>
+    <button role="tab" id="tab-3d" aria-selected="false">3D Demo</button>
+  </div>
 
-<h3>Description</h3>
-<p>
-    The Gilbert-Johnson-Keerthi (GJK) Algorithm is a popular algorithm used for collision detection between convex shapes in both 2D and 3D. 
-    The algorithm runs in very little time with a small amount of space, making it ideal for video games and physics simulations. 
-    Below is a description of the algorithm and an interactive visualization to see it running. 
-</p>
+  <section id="panel-description">
+    <h3>Description</h3>
+    <p>
+        The Gilbert-Johnson-Keerthi (GJK) Algorithm is a popular algorithm used for collision detection between convex shapes in both 2D and 3D. 
+        The algorithm runs in very little time with a small amount of space, making it ideal for video games and physics simulations. 
+        Below is a description of the algorithm and an interactive visualization to see it running. 
+    </p>
 
-<h3>General Methods</h3>
-<p>
-    The GJK Algorithm is built on a concept called the "Minkowski Difference". 
-    This is calculated by finding the difference between each pair of points between two polygons, and finding the convex hull of the resulting points.
-</p>
-<img src="img/separate2.png"/>
-<p>
-    The Minkowski Difference of two polygons covers the origin if and only if the two polygons intersect.
-    This is clear because if the two polygons overlap, then they share at least one point. The shared point is then subtracted from itself, result in the zero vector.
-</p>
-<img src="img/collision2.png"/>
+    <h3>General Methods</h3>
+    <p>
+        The GJK Algorithm is built on a concept called the "Minkowski Difference". 
+        This is calculated by finding the difference between each pair of points between two polygons, and finding the convex hull of the resulting points.
+    </p>
+    <img src="img/separate2.png"/>
+    <p>
+        The Minkowski Difference of two polygons covers the origin if and only if the two polygons intersect.
+        This is clear because if the two polygons overlap, then they share at least one point. The shared point is then subtracted from itself, result in the zero vector.
+    </p>
+    <img src="img/collision2.png"/>
 
-<p>
-    However, calculating this difference is far too complex, as it requires (a * b) number of calculations.
-    Instead, we will rely on a support function, that will provide us with one point on the hull of the Minkowski Difference.
-    Notably, points on the hull of the Minkowski difference are the ones with the highest magnitude, meaning they are a result of subracting two points on A and B that are very far away from each other.
-    So, our support function will choose a direction, and subtract two points: The point on A furthest in that direction, and a point on B furthest in the opposite direction: 
-</p>
-<img src="img/support.png"/>
-<p>
-    Now, we can find just one point on the Minkowski Difference, with only (a + b) calculations!
-    Lastly, we need to use this function to build out a simplex of support points. 
-    Because we want to find out if the difference covers the origin, our search direction will always be toward the origin.
-    We keep keep checking a new support point either to make a full simplex or replace a previous point on the simplex
-    until we either contain the origin, or we never make it past the origin in some direction.
-    Now, instead of checking the entire Minkowski Difference, we only need to check if our support simplex covers the origin.
-</p>
-<img src="img/simplex collision.png"/>
-<img src="img/simplex separate.png"/>
-<p>
-    In the example with the separate polygons, the algorithm could not find a point past the origin in the new direction, 
-    so it knew there was no collision after only three support point checks
-</p>
+    <p>
+        However, calculating this difference is far too complex, as it requires (a * b) number of calculations.
+        Instead, we will rely on a support function, that will provide us with one point on the hull of the Minkowski Difference.
+        Notably, points on the hull of the Minkowski difference are the ones with the highest magnitude, meaning they are a result of subracting two points on A and B that are very far away from each other.
+        So, our support function will choose a direction, and subtract two points: The point on A furthest in that direction, and a point on B furthest in the opposite direction: 
+    </p>
+    <img src="img/support.png"/>
+    <p>
+        Now, we can find just one point on the Minkowski Difference, with only (a + b) calculations!
+        Lastly, we need to use this function to build out a simplex of support points. 
+        Because we want to find out if the difference covers the origin, our search direction will always be toward the origin.
+        We keep keep checking a new support point either to make a full simplex or replace a previous point on the simplex
+        until we either contain the origin, or we never make it past the origin in some direction.
+        Now, instead of checking the entire Minkowski Difference, we only need to check if our support simplex covers the origin.
+    </p>
+    <img src="img/simplex collision.png"/>
+    <img src="img/simplex separate.png"/>
+    <p>
+        In the example with the separate polygons, the algorithm could not find a point past the origin in the new direction, 
+        so it knew there was no collision after only three support point checks
+    </p>
 
-<h3>Outline</h3>
-<p>
-    Below is a general outline of the algorithm.
-</p>
-<p style="font-family:'Courier New'">
-    def GJK(a, b):
-    <ol style="font-family:'Courier New'">
-        <li>Choose an arbitrary search direction</li>
-        <li>simplex = support(dir)</li>
-        <li>dir = direction from our point to origin</li>
-        <li>Loop:
-            <ol>
-                <li>next point = support(dir)</li>
-                <li>if next point is not in the direction of the origin, reject</li>
-                <li>otherwise, add next point to our simplex</li>
-                <li>contains_origin, dir = update_simplex(simplex)</li>
-                <li>if contains_origin, accept</li>
-            </ol>
-        </li>
-    </ol>
-</p>
-
-<p>The update_simplex function will check if the current simplex covers the origin, and if not, finds the next direction to search in.</p>
-
-<p style="font-family:'Courier New'">
-    def update_simplex(simplex): 
-    <ol style="font-family:'Courier New'">
-        <li>if simplex only has two points (is a line):
-            <ol>
-                <li>dir = direction from the line to the origin</li>
-                <li>return (False, dir)</li>
-            </ol>
-        </li>
-        <li>if simplex has three points (triangle ABC, where A is the newest point, closest to origin):</li>
-        <ol>
-            <li>if origin is outside line AB, 
+    <h3>Outline</h3>
+    <p>
+        Below is a general outline of the algorithm.
+    </p>
+    <p style="font-family:'Courier New'">
+        def GJK(a, b):
+        <ol style="font-family:'Courier New'">
+            <li>Choose an arbitrary search direction</li>
+            <li>simplex = support(dir)</li>
+            <li>dir = direction from our point to origin</li>
+            <li>Loop:
                 <ol>
-                    <li>dir = direction from line AB to origin</li>
-                    <li>remove C from simplex, return (False, dir)</li>
+                    <li>next point = support(dir)</li>
+                    <li>if next point is not in the direction of the origin, reject</li>
+                    <li>otherwise, add next point to our simplex</li>
+                    <li>contains_origin, dir = update_simplex(simplex)</li>
+                    <li>if contains_origin, accept</li>
                 </ol>
             </li>
-            <li>if origin is outside line AC, 
-                <ol>
-                    <li>dir = direction from line AC to origin</li>
-                    <li>remove B from simplex, return (False, dir)</li>
-                </ol>
-            </li>
-            <li>Otherwise, origin must be inside all three sides, return True</li>
         </ol>
-    </ol>
-</p>
+    </p>
+
+    <p>The update_simplex function will check if the current simplex covers the origin, and if not, finds the next direction to search in.</p>
+
+    <p style="font-family:'Courier New'">
+        def update_simplex(simplex): 
+        <ol style="font-family:'Courier New'">
+            <li>if simplex only has two points (is a line):
+                <ol>
+                    <li>dir = direction from the line to the origin</li>
+                    <li>return (False, dir)</li>
+                </ol>
+            </li>
+            <li>if simplex has three points (triangle ABC, where A is the newest point, closest to origin):</li>
+            <ol>
+                <li>if origin is outside line AB, 
+                    <ol>
+                        <li>dir = direction from line AB to origin</li>
+                        <li>remove C from simplex, return (False, dir)</li>
+                    </ol>
+                </li>
+                <li>if origin is outside line AC, 
+                    <ol>
+                        <li>dir = direction from line AC to origin</li>
+                        <li>remove B from simplex, return (False, dir)</li>
+                    </ol>
+                </li>
+                <li>Otherwise, origin must be inside all three sides, return True</li>
+            </ol>
+        </ol>
+    </p>
+  </section>
+
+  <section id="panel-2d" hidden>
+    <p>2D demo coming soon.</p>
+  </section>
+
+  <section id="panel-3d" hidden>
+    <div class="controls">
+      <label>Presets <select id="preset"></select></label>
+      <button id="back">Back</button>
+      <button id="step">Step</button>
+      <button id="run">Run</button>
+      <button id="reset">Reset</button>
+      <label><input type="checkbox" id="minkowski"> Show Minkowski difference</label>
+    </div>
+
+    <div class="shapes">
+      <fieldset class="shape" style="border-color:#4c9be8">
+        <legend style="color:#4c9be8">Shape A</legend>
+        <label>Shape <select id="a-kind"></select></label>
+        <label>x <input type="number" id="a-x" step="0.1"></label>
+        <label>y <input type="number" id="a-y" step="0.1"></label>
+        <label>z <input type="number" id="a-z" step="0.1"></label>
+        <label>Size <input type="number" id="a-size" step="0.1" min="0.1"></label>
+        <label>Rotate&deg; <input type="number" id="a-rot" step="5"></label>
+      </fieldset>
+      <fieldset class="shape" style="border-color:#ff9f43">
+        <legend style="color:#ff9f43">Shape B</legend>
+        <label>Shape <select id="b-kind"></select></label>
+        <label>x <input type="number" id="b-x" step="0.1"></label>
+        <label>y <input type="number" id="b-y" step="0.1"></label>
+        <label>z <input type="number" id="b-z" step="0.1"></label>
+        <label>Size <input type="number" id="b-size" step="0.1" min="0.1"></label>
+        <label>Rotate&deg; <input type="number" id="b-rot" step="5"></label>
+      </fieldset>
+    </div>
+    <p class="hint" id="hint">Edit a shape's fields, or drag it in the 3D view. Any change restarts the run.</p>
+    <div id="scene3d"></div>
+    <p id="status"></p>
+    <div id="result" role="status"></div>
+  </section>
+
+  <script type="module" src="compiled/app.js"></script>
+</body>
+</html>

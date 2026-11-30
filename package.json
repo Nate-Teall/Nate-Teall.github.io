@@ -1,0 +1,12 @@
+{
+  "name": "gjk-visualizer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/three": "^0.160.0",
+    "typescript": "^5.7.0"
+  }
+}
