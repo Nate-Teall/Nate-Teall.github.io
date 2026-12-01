@@ -9,6 +9,9 @@ export class Scene2D {
     container;
     a;
     b;
+    difference;
+    supportPoints = [];
+    options = { showMinkowski: false, discovered: [] };
     onShapeDrag;
 
     constructor(container) {
@@ -33,6 +36,26 @@ export class Scene2D {
     setShapes(a, b, _) {
         this.board.removeObject(this.a);
         this.board.removeObject(this.b);
+        this.board.removeObject(this.difference);
+
+        // const diff = [];
+        // for (const pa of a)
+        //     for (const pb of b)
+        //         diff.push([pa[0] - pb[0], pa[1] - pb[1]]);
+
+        // this.difference = this.board.create(
+        //     'polygon',
+        //     JXG.Math.Geometry.GrahamScan(diff).map((p) => p.c),
+        //     {
+        //         name: "Difference",
+        //         color: "red",
+        //         visible: true,
+        //         withLabel: true,
+        //         hasInnerPoints: true,
+        //         withLines: false,
+        //         vertices:{visible:false, fixed:true}
+        //     }
+        // );
 
         this.a = this.board.create(
             'polygon', 
@@ -62,22 +85,73 @@ export class Scene2D {
             } 
         );
 
+        this.drawDifference();
+
         // dragging events
         this.a.on("up", () => {
             let pos = getPolyCenter(this.a.vertices.slice(0, -1));
             this.onShapeDrag(0, pos);
+        });
+        this.a.on("drag", () => {
+            this.drawDifference();
         });
 
         this.b.on("up", () => {
             let pos = getPolyCenter(this.b.vertices.slice(0, -1));
             this.onShapeDrag(1, pos);
         });
+        this.b.on("drag", () => {
+            this.drawDifference();
+        });
+
+        this.render(null, this.options);
     }
 
     // This is called whenever a new step of the algorithm is reached,
     // drawing all the related information such as simplex, search direction, etc...
     render(step, opts) {
-        
+        this.options = opts;
+
+        this.difference.setDisplayRendNode(opts.showMinkowski);
+
+        // Draw all support points discovered thus far
+        this.supportPoints.forEach((p) => this.board.removeObject(p));
+        this.supportPoints = opts.discovered.map((p) => 
+            this.board.create(
+                "point",
+                p,
+                {
+                    color: "red",
+                    fixed: true
+                }
+            )
+        );
+
+        // Highlight the area covered by just the current simplex
+    }
+
+    // Class helpers
+    drawDifference() {
+        this.board.removeObject(this.difference);
+
+        const diff = [];
+        for (const pa of this.a.vertices.slice(0,-1))
+            for (const pb of this.b.vertices.slice(0,-1))
+                diff.push([pa.X() - pb.X(), pa.Y() - pb.Y()]);
+
+        this.difference = this.board.create(
+            'polygon',
+            JXG.Math.Geometry.GrahamScan(diff).map((p) => p.c),
+            {
+                name: "Difference",
+                color: "red",
+                visible: this.options.showMinkowski,
+                withLabel: true,
+                hasInnerPoints: true,
+                withLines: false,
+                vertices:{visible:false, fixed:true}
+            }
+        );
     }
 }
 
@@ -88,8 +162,8 @@ function getPolyCenter(points) {
         avg[0] += p.X();
         avg[1] += p.Y();
     }
-    avg[0] /= (this.a.vertices.length - 1);
-    avg[1] /= (this.a.vertices.length - 1);
+    avg[0] = avg[0] / (points.length);
+    avg[1] = avg[1] / (points.length);
     return avg;
 }
         

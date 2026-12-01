@@ -25,6 +25,7 @@ let AXES = AXES_3D;
 let kinds = KINDS;
 let session;
 let timer = null;
+let scene = scene3D;
 function pair(i) {
     if (DIM === 3) {
         return [cloneSpec(PRESETS[i].a), cloneSpec(PRESETS[i].b)];
@@ -41,8 +42,8 @@ function stopRun() {
 }
 function update() {
     const step = session.current;
-    scene3D.render(step, {
-        showMinkowski: $("minkowski").checked,
+    scene.render(step, {
+        showMinkowski: $(`minkowski${elem2D}`).checked,
         discovered: session.discovered,
     });
     $("status").textContent = step ? `Step ${session.stepNumber}: ${step.message}` : "Press Step or Run to begin.";
@@ -168,6 +169,7 @@ scene2D.onShapeDrag = (which, pos) => {
     markCustom();
     apply(false);
 }
+$("minkowski-2d").onchange = update;
 
 // ---- tabs (linkable: index.html#2d, index.html#3d) --------------------------
 function showTab(tab) {
@@ -183,6 +185,7 @@ function showTab(tab) {
         elem2D = "-2d";
         kinds = KINDS_2D;
         AXES = AXES_2D;
+        scene = scene2D;
     }
         
     else {
@@ -193,6 +196,7 @@ function showTab(tab) {
         elem2D = "";
         kinds = KINDS;
         AXES = AXES_3D;
+        scene = scene3D;
     }
     
     syncInputs();
