@@ -7,6 +7,7 @@
 // shape mid-run would invalidate the simplex.
 import { Session } from "./session.js";
 import { Scene3D } from "./scene3d.js";
+import { Scene2D } from "./scene2d.js"
 import { KINDS, KINDS_2D, PRESETS, PRESETS_2D, cloneSpec, shapePoints } from "./shapes.js";
 // shorthand for document.getElementById() with type assertion
 const $ = (id) => document.getElementById(id);
@@ -16,6 +17,7 @@ const AXES_3D = ["x", "y", "z"];
 const AXES_2D = ["x", "y"]
 const TABS = ["description", "2d", "3d"];
 const scene3D = new Scene3D($("scene3d"));
+const scene2D = new Scene2D($("scene2d"));
 let DIM = 3;
 let specs = pair(0);
 let elem2D = "";
@@ -63,6 +65,10 @@ function apply(reframe) {
     const [a, b] = specs.map(shapePoints); // TODO: make sure shapePoints works with 2D as well
     if (DIM === 3) 
         scene3D.setShapes(a, b, reframe);
+    else {
+        scene2D.setShapes(a, b, reframe);
+    }
+        
     session = new Session(a, b);
     update();
 }
@@ -155,7 +161,13 @@ for (const side of SIDES)
         $(`${side}-${f}-2d`).addEventListener("input", readInputs);
 PRESETS_2D.forEach((p, i) => $("preset-2d").add(new Option(p.name, String(i))));
 $("preset-2d").onchange = loadPreset;
-
+scene2D.onShapeDrag = (which, pos) => {
+    const s = specs[which];
+    s.pos = pos;
+    syncInputs();
+    markCustom();
+    apply(false);
+}
 
 // ---- tabs (linkable: index.html#2d, index.html#3d) --------------------------
 function showTab(tab) {
@@ -171,7 +183,6 @@ function showTab(tab) {
         elem2D = "-2d";
         kinds = KINDS_2D;
         AXES = AXES_2D;
-        
     }
         
     else {

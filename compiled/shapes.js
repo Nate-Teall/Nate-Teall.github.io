@@ -22,7 +22,7 @@ const TEMPLATES = {
 };
 const TEMPLATES_2D = {
     square: [[-1, -1], [1, -1], [1, 1], [-1, 1]],
-    triangle: [[-1, 0], [1, 0], [0, 1]],
+    triangle: [[-1, -0.5], [1, -0.5], [0, 1]],
     hexagon: [[1, 0], [0.5, HEX_RAD], [-0.5, HEX_RAD], [-1, 0], [-0.5, -HEX_RAD], [0.5, -HEX_RAD]]
 }
 export const KINDS = Object.keys(TEMPLATES);
@@ -60,10 +60,10 @@ export const PRESETS = [
 const square = (x, y, size = 1) => ({ kind: "square", pos: [x, y], size, rotation: 0 });
 const triangle = (x, y, size = 1) => ({ kind: "triangle", pos: [x, y], size, rotation: 0 });
 export const PRESETS_2D = [
-    {name: "Overlapping shapes", a: square(1, 1), b: triangle(1, 1)},
-    {name: "Separated shapes", a: square(1, 1), b: triangle(2.5, 1)},
+    {name: "Overlapping shapes", a: square(1, 1), b: triangle(2, 1.5)},
+    {name: "Separated shapes", a: square(-1.5, -0.5), b: triangle(3, 2)},
     {name: "Square touching square (edge)", a: square(1, 1), b: square(3, 1)},
     {name: "Square touching triangle (point)", a: square(1, 1), b: triangle(3, 2.5)},
-    {name: "Square in hexagon", a: {kind: "hexagon", pos: [0, 0], size: 2, rotation: 0}, b: square(0, 0)}
+    {name: "Square in hexagon", a: {kind: "hexagon", pos: [-2.5, 3], size: 2, rotation: 0}, b: square(-2.5, 2.5)}
 ]
 export const cloneSpec = (s) => ({ ...s, pos: [...s.pos] });

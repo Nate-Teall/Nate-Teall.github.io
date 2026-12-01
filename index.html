@@ -8,7 +8,8 @@
   {
     "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "jsxgraph": "https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraphcore.mjs"
     }
   }
   </script>
@@ -29,6 +30,8 @@
     #result.hit { color: #c62828; }
     #result.miss { color: #2e7d32; }
     </style>
+    <link rel="stylesheet" type="text/css"
+          href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css">
 </head>
 <body>
 <h1>The Gilbert-Johnson-Keerthi Algorithm</h1>
@@ -164,7 +167,7 @@
       </fieldset>
     </div>
     
-    <div id="scene2d"></div>
+    <div id="scene2d" class="jxgbox" style="width: 60%; aspect-ratio: 1/1;"></div>
 
   </section>
 
