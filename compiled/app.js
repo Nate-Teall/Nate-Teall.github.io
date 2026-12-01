@@ -170,6 +170,13 @@ scene2D.onShapeDrag = (which, pos) => {
     apply(false);
 }
 $("minkowski-2d").onchange = update;
+$("preset-2d").onchange = loadPreset;
+$("reset-2d").onclick = () => apply(false);
+$("step-2d").onclick = () => {
+    stopRun();
+    session.next();
+    update();
+};
 
 // ---- tabs (linkable: index.html#2d, index.html#3d) --------------------------
 function showTab(tab) {
@@ -215,5 +222,3 @@ syncInputs();
 apply(true);
 showTab(tabFromHash());
 
-// syncInputs2D();
-// apply2D(true);

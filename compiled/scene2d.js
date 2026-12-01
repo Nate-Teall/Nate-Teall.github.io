@@ -11,6 +11,7 @@ export class Scene2D {
     b;
     difference;
     supportPoints = [];
+    simplex;
     options = { showMinkowski: false, discovered: [] };
     onShapeDrag;
 
@@ -36,26 +37,6 @@ export class Scene2D {
     setShapes(a, b, _) {
         this.board.removeObject(this.a);
         this.board.removeObject(this.b);
-        this.board.removeObject(this.difference);
-
-        // const diff = [];
-        // for (const pa of a)
-        //     for (const pb of b)
-        //         diff.push([pa[0] - pb[0], pa[1] - pb[1]]);
-
-        // this.difference = this.board.create(
-        //     'polygon',
-        //     JXG.Math.Geometry.GrahamScan(diff).map((p) => p.c),
-        //     {
-        //         name: "Difference",
-        //         color: "red",
-        //         visible: true,
-        //         withLabel: true,
-        //         hasInnerPoints: true,
-        //         withLines: false,
-        //         vertices:{visible:false, fixed:true}
-        //     }
-        // );
 
         this.a = this.board.create(
             'polygon', 
@@ -119,15 +100,21 @@ export class Scene2D {
         this.supportPoints = opts.discovered.map((p) => 
             this.board.create(
                 "point",
-                p,
+                p.point,
                 {
-                    color: "red",
-                    fixed: true
+                    color: "green",
+                    fixed: true,
+                    withLabel: false
                 }
             )
         );
 
         // Highlight the area covered by just the current simplex
+        this.board.removeObject(this.simplex);
+        if (step) {
+            this.drawSimplex(step.simplex.map((p) => p.point));
+        }
+        
     }
 
     // Class helpers
@@ -152,6 +139,32 @@ export class Scene2D {
                 vertices:{visible:false, fixed:true}
             }
         );
+    }
+
+    drawSimplex(pts) {
+        if (pts.length === 2) {
+            // Draw a line
+            this.simplex = this.board.create(
+                'segment',
+                pts,
+                {
+                    strokeColor: "green",
+                    dash: 1
+                }
+            );
+        } else if (pts.length === 3) {
+            // Draw a triangle 
+            this.simplex = this.board.create(
+                'polygon',
+                pts,
+                {
+                    color: "green",
+                    fixed: true,
+                    vertices: {color: "green"},
+                    borders: {strokeColor: "green", dash: 1}
+                }
+            );
+        }
     }
 }
 
