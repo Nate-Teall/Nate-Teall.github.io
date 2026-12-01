@@ -12,6 +12,9 @@ export class Scene2D {
     difference;
     supportPoints = [];
     simplex;
+    direction;
+    newPoint;
+    newPointLine;
     options = { showMinkowski: false, discovered: [] };
     onShapeDrag;
 
@@ -66,8 +69,6 @@ export class Scene2D {
             } 
         );
 
-        this.drawDifference();
-
         // dragging events
         this.a.on("up", () => {
             let pos = getPolyCenter(this.a.vertices.slice(0, -1));
@@ -93,7 +94,7 @@ export class Scene2D {
     render(step, opts) {
         this.options = opts;
 
-        this.difference.setDisplayRendNode(opts.showMinkowski);
+        this.drawDifference();
 
         // Draw all support points discovered thus far
         this.supportPoints.forEach((p) => this.board.removeObject(p));
@@ -109,11 +110,54 @@ export class Scene2D {
             )
         );
 
-        // Highlight the area covered by just the current simplex
         this.board.removeObject(this.simplex);
+        this.board.removeObject(this.direction);
+        this.board.removeObject(this.newPoint);
+        this.board.removeObject(this.newPointLine);
         if (step) {
+            // Highlight the area covered by just the current simplex
             this.drawSimplex(step.simplex.map((p) => p.point));
+
+            // Draw the search direction
+            if (step.direction) {
+                this.direction = this.board.create(
+                    'segment',
+                    [[0,0], normalize(step.direction)],
+                    {
+                        strokeColor: "purple",
+                        lastArrow: true
+                    }
+                );
+            }
+
+            // Highlight the most recent support point and the points on A and B it came from
+            if (step.newPoint) {
+                this.newPoint = this.board.create(
+                    'point',
+                    step.newPoint.point,
+                    {
+                        color: "yellow",
+                        size: 2,
+                        withLabel: false
+                    }
+                );
+
+                this.newPointLine = this.board.create(
+                    'segment',
+                    [step.newPoint.a, step.newPoint.b],
+                    {
+                        color: "black",
+                        dash: 2,
+                        strokeWidth: 3,
+                        // point1: {visible:true},
+                        // point2: {visible:true}
+                    }
+                );
+            }
+            
         }
+
+        
         
     }
 
@@ -178,5 +222,10 @@ function getPolyCenter(points) {
     avg[0] = avg[0] / (points.length);
     avg[1] = avg[1] / (points.length);
     return avg;
+}
+
+function normalize(v) {
+    let len = Math.sqrt(v[0] ** 2 + v[1] ** 2);
+    return [v[0] / len, v[1] / len];
 }
         

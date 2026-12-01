@@ -38,7 +38,7 @@ function stopRun() {
     if (timer !== null)
         clearInterval(timer);
     timer = null;
-    $("run").textContent = "Run";
+    $(`run${elem2D}`).textContent = "Run";
 }
 function update() {
     const step = session.current;
@@ -56,9 +56,9 @@ function update() {
         result.textContent = "";
         result.className = "";
     }
-    $("back").disabled = !session.canBack;
-    $("step").disabled = session.finished;
-    $("run").disabled = session.finished;
+    $(`back${elem2D}`).disabled = !session.canBack;
+    $(`step${elem2D}`).disabled = session.finished;
+    $(`run${elem2D}`).disabled = session.finished;
 }
 /** Rebuild the points from the specs and start a fresh run. */
 function apply(reframe) {
@@ -176,6 +176,22 @@ $("step-2d").onclick = () => {
     stopRun();
     session.next();
     update();
+};
+$("back-2d").onclick = () => {
+    stopRun();
+    session.back();
+    update();
+};
+$("run-2d").onclick = () => {
+    if (timer !== null)
+        return stopRun();
+    $("run-2d").textContent = "Pause";
+    timer = window.setInterval(() => {
+        session.next();
+        update();
+        if (session.finished)
+            stopRun();
+    }, RUN_DELAY_MS);
 };
 
 // ---- tabs (linkable: index.html#2d, index.html#3d) --------------------------
