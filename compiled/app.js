@@ -209,6 +209,7 @@ function showTab(tab) {
         kinds = KINDS_2D;
         AXES = AXES_2D;
         scene = scene2D;
+        apply(false);
     }
         
     else {
@@ -220,6 +221,7 @@ function showTab(tab) {
         kinds = KINDS;
         AXES = AXES_3D;
         scene = scene3D;
+        apply(false);
     }
     
     syncInputs();
