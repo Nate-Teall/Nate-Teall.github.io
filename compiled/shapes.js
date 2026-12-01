@@ -11,6 +11,7 @@ const ico = [
     const n = Math.hypot(p[0], p[1], p[2]);
     return p.map((c) => (c / n) * 0.5);
 });
+const HEX_RAD = Math.sqrt(3) / 2;
 const TEMPLATES = {
     cube: [-0.5, 0.5].flatMap((x) => [-0.5, 0.5].flatMap((y) => [-0.5, 0.5].map((z) => [x, y, z]))),
     tetrahedron: [[0.5, 0.5, 0.5], [0.5, -0.5, -0.5], [-0.5, 0.5, -0.5], [-0.5, -0.5, 0.5]],
@@ -19,9 +20,15 @@ const TEMPLATES = {
     prism: [-0.5, 0.5].flatMap((y) => [[-0.5, y, -0.4], [0.5, y, -0.4], [0, y, 0.4]]),
     sphere: ico,
 };
+const TEMPLATES_2D = {
+    square: [[-1, -1], [1, -1], [1, 1], [-1, 1]],
+    triangle: [[-1, 0], [1, 0], [0, 1]],
+    hexagon: [[1, 0], [0.5, HEX_RAD], [-0.5, HEX_RAD], [-1, 0], [-0.5, -HEX_RAD], [0.5, -HEX_RAD]]
+}
 export const KINDS = Object.keys(TEMPLATES);
+export const KINDS_2D = Object.keys(TEMPLATES_2D);
 export function shapePoints(spec) {
-    const tpl = TEMPLATES[spec.kind];
+    const tpl = spec.pos.length === 3 ? TEMPLATES[spec.kind] : TEMPLATES_2D[spec.kind];
     if (!tpl)
         throw new Error(`unknown shape: ${spec.kind}`);
     const t = (spec.rotation * Math.PI) / 180;
@@ -50,4 +57,13 @@ export const PRESETS = [
         b: { kind: "pyramid", pos: [2.2, 0, 0], size: 1.5, rotation: 0 },
     },
 ];
+const square = (x, y, size = 1) => ({ kind: "square", pos: [x, y], size, rotation: 0 });
+const triangle = (x, y, size = 1) => ({ kind: "triangle", pos: [x, y], size, rotation: 0 });
+export const PRESETS_2D = [
+    {name: "Overlapping shapes", a: square(1, 1), b: triangle(1, 1)},
+    {name: "Separated shapes", a: square(1, 1), b: triangle(2.5, 1)},
+    {name: "Square touching square (edge)", a: square(1, 1), b: square(3, 1)},
+    {name: "Square touching triangle (point)", a: square(1, 1), b: triangle(3, 2.5)},
+    {name: "Square in hexagon", a: {kind: "hexagon", pos: [0, 0], size: 2, rotation: 0}, b: square(0, 0)}
+]
 export const cloneSpec = (s) => ({ ...s, pos: [...s.pos] });

@@ -136,7 +136,36 @@
   </section>
 
   <section id="panel-2d" hidden>
-    <p>2D demo coming soon.</p>
+    <div class="controls">
+      <label>Presets <select id="preset-2d"></select></label>
+      <button id="back-2d">Back</button>
+      <button id="step-2d">Step</button>
+      <button id="run-2d">Run</button>
+      <button id="reset-2d">Reset</button>
+      <label><input type="checkbox" id="minkowski-2d"> Show Minkowski difference</label>
+    </div>
+
+    <div class="shapes">
+      <fieldset class="shape" style="border-color:#4c9be8">
+        <legend style="color:#4c9be8">Shape A</legend>
+        <label>Shape <select id="a-kind-2d"></select></label>
+        <label>x <input type="number" id="a-x-2d" step="0.1"></label>
+        <label>y <input type="number" id="a-y-2d" step="0.1"></label>
+        <label>Size <input type="number" id="a-size-2d" step="0.1" min="0.1"></label>
+        <label>Rotate&deg; <input type="number" id="a-rot-2d" step="5"></label>
+      </fieldset>
+      <fieldset class="shape" style="border-color:#ff9f43">
+        <legend style="color:#ff9f43">Shape B</legend>
+        <label>Shape <select id="b-kind-2d"></select></label>
+        <label>x <input type="number" id="b-x-2d" step="0.1"></label>
+        <label>y <input type="number" id="b-y-2d" step="0.1"></label>
+        <label>Size <input type="number" id="b-size-2d" step="0.1" min="0.1"></label>
+        <label>Rotate&deg; <input type="number" id="b-rot-2d" step="5"></label>
+      </fieldset>
+    </div>
+    
+    <div id="scene2d"></div>
+
   </section>
 
   <section id="panel-3d" hidden>
