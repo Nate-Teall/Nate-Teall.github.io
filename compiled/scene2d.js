@@ -27,14 +27,6 @@ export class Scene2D {
         });
     }
 
-    resetBoard() {
-        JXG.JSXGraph.freeBoard(this.board)
-        this.board = JXG.JSXGraph.initBoard(this.container, {
-            boundingbox: [-5, 5, 5, -5],
-            axis: true
-        });
-    }
-
     // Whenever the positions, size, rotation, types, etc.. of the shapes change,
     // this function is called to rerender the shapes with the new settings
     setShapes(a, b, _) {
@@ -46,7 +38,8 @@ export class Scene2D {
             a,
             {
                 name:"A",
-                color: "blue",
+                fillColor: "blue",
+                highlightFillColor: "blue",
                 withLabel:true,
                 hasInnerPoints:true, 
                 fixed: false,
@@ -60,7 +53,8 @@ export class Scene2D {
             b,
             {
                 name:"B",
-                color: "orange",
+                fillColor: "orange",
+                highlightFillColor: "orange",
                 withLabel:true,
                 hasInnerPoints:true, 
                 fixed: false,
@@ -113,6 +107,11 @@ export class Scene2D {
         this.board.removeObject(this.simplex);
         this.board.removeObject(this.direction);
         this.board.removeObject(this.newPoint);
+        if (this.newPointLine) {
+            this.board.removeObject(this.newPointLine.point1);
+            this.board.removeObject(this.newPointLine.point2);
+        }
+        
         this.board.removeObject(this.newPointLine);
         if (step) {
             // Highlight the area covered by just the current simplex
@@ -125,7 +124,8 @@ export class Scene2D {
                     [[0,0], normalize(step.direction)],
                     {
                         strokeColor: "purple",
-                        lastArrow: true
+                        lastArrow: true,
+                        fixed: true
                     }
                 );
             }
@@ -138,7 +138,8 @@ export class Scene2D {
                     {
                         color: "yellow",
                         size: 2,
-                        withLabel: false
+                        withLabel: false,
+                        fixed: true
                     }
                 );
 
@@ -149,8 +150,9 @@ export class Scene2D {
                         color: "black",
                         dash: 2,
                         strokeWidth: 3,
-                        // point1: {visible:true},
-                        // point2: {visible:true}
+                        fixed:true,
+                        point1: {visible:true, color: "black", size: 1, fixed: true},
+                        point2: {visible:true, color: "black", size: 1, fixed: true}
                     }
                 );
             }
@@ -176,6 +178,7 @@ export class Scene2D {
             {
                 name: "Difference",
                 color: "red",
+                highlightFillColor: "red",
                 visible: this.options.showMinkowski,
                 withLabel: true,
                 hasInnerPoints: true,
@@ -192,6 +195,7 @@ export class Scene2D {
                 'segment',
                 pts,
                 {
+                    fixed: true,
                     strokeColor: "green",
                     dash: 1
                 }
@@ -203,8 +207,9 @@ export class Scene2D {
                 pts,
                 {
                     color: "green",
+                    highlightFillColor: "green",
                     fixed: true,
-                    vertices: {color: "green"},
+                    vertices: {color: "green", fixed: true},
                     borders: {strokeColor: "green", dash: 1}
                 }
             );

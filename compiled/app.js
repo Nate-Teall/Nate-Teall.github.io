@@ -46,8 +46,8 @@ function update() {
         showMinkowski: $(`minkowski${elem2D}`).checked,
         discovered: session.discovered,
     });
-    $("status").textContent = step ? `Step ${session.stepNumber}: ${step.message}` : "Press Step or Run to begin.";
-    const result = $("result");
+    $(`status${elem2D}`).textContent = step ? `Step ${session.stepNumber}: ${step.message}` : "Press Step or Run to begin.";
+    const result = $(`result${elem2D}`);
     if (step && step.collision !== null) {
         result.textContent = step.collision ? "Collision" : "No collision";
         result.className = step.collision ? "hit" : "miss";
@@ -200,16 +200,14 @@ function showTab(tab) {
         $(`panel-${t}`).hidden = t !== tab;
         $(`tab-${t}`).setAttribute("aria-selected", String(t === tab));
     }
+    apply(false);
     if (tab !== "3d") {
-        stopRun();
-
         DIM = 2;
         specs = pair(0);
         elem2D = "-2d";
         kinds = KINDS_2D;
         AXES = AXES_2D;
         scene = scene2D;
-        apply(false);
     }
         
     else {
@@ -221,7 +219,6 @@ function showTab(tab) {
         kinds = KINDS;
         AXES = AXES_3D;
         scene = scene3D;
-        apply(false);
     }
     
     syncInputs();

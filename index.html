@@ -167,7 +167,18 @@
       </fieldset>
     </div>
     
-    <div id="scene2d" class="jxgbox" style="width: 60%; aspect-ratio: 1/1;"></div>
+    <div style="display: flex; gap: 20px;">
+      <div id="scene2d" class="jxgbox" style="flex: 3; min-width: 0; aspect-ratio: 1/1;"></div>
+
+      <div style="flex: 1; min-width: 0;">
+        <p id="status-2d">Press Step or Run to begin.</p>
+        <div id="result-2d" role="status"></div>
+      </div>
+    </div>
+    
+
+    
+    
 
   </section>
 

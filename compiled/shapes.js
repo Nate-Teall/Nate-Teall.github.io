@@ -77,7 +77,7 @@ export const PRESETS = [
 const square = (x, y, size = 1) => ({ kind: "square", pos: [x, y], size, rotation: 0 });
 const triangle = (x, y, size = 1) => ({ kind: "triangle", pos: [x, y], size, rotation: 0 });
 export const PRESETS_2D = [
-    {name: "Overlapping shapes", a: square(1, 1), b: triangle(2, 1.5)},
+    {name: "Overlapping shapes", a: square(1, 1), b: triangle(2, 1.75)},
     {name: "Separated shapes", a: square(0.5, 0.5), b: triangle(3, 2)},
     {name: "Square touching square (edge)", a: square(1, 1), b: square(2.5, 0.5, 0.5)},
     {name: "Square touching triangle (point)", a: square(1, 1), b: triangle(3, 2.5)},
