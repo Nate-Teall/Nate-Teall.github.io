@@ -40,7 +40,7 @@ function update() {
     discovered: session.discovered,
   });
 
-  $("status").textContent = step ? `Step ${session.stepNumber}: ${step.message}` : "Press Step or Run to begin.";
+  $("status").textContent = step ? `Step ${session.stepNumber}: \n${step.message}` : "Press Step or Run to begin.";
   const result = $("result");
   if (step && step.collision !== null) {
     result.textContent = step.collision ? "Collision" : "No collision";

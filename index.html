@@ -24,12 +24,21 @@
     .shape { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; border: 2px solid; border-radius: 4px; margin: 0; padding: .25rem .6rem .5rem; }
     .shape input[type=number] { width: 4.5rem; }
     .hint { color: #555; font-size: .9rem; margin: 0 0 .5rem; }
+    .shape-a { border-color: #4c9be8; }
+    .shape-a legend { color: #4c9be8; }
+    .shape-b { border-color: #ff9f43; }
+    .shape-b legend { color: #ff9f43; }
+    .code { font-family: 'Courier New'; }
+    .demo-row { display: flex; gap: 20px; }
+    .demo-side { flex: 1; min-width: 0; }
+    #scene2d, #scene3d { flex: 3; min-width: 0; aspect-ratio: 1/1; }
     #scene3d { height: 480px; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; }
     #status { min-height: 1.5em; margin: .75rem 0 .25rem; }
     #result { font-weight: 700; font-size: 1.25rem; min-height: 1.5em; }
     #result.hit { color: #c62828; }
     #result.miss { color: #2e7d32; }
-    </style>
+    #status, #status-2d { white-space: pre-line; }
+  </style>
     <link rel="stylesheet" type="text/css"
           href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css">
 </head>
@@ -127,9 +136,9 @@
     <p>
         Below is a general outline of the algorithm.
     </p>
-    <p style="font-family:'Courier New'">
+    <p class="code">
         def GJK(a, b):
-        <ol style="font-family:'Courier New'">
+        <ol class="code">
             <li>Choose an arbitrary search direction</li>
             <li>simplex = support(dir)</li>
             <li>dir = direction from our point to origin</li>
@@ -147,9 +156,9 @@
 
     <p>The update_simplex function will check if the current simplex covers the origin, and if not, finds the next direction to search in.</p>
 
-    <p style="font-family:'Courier New'">
+    <p class="code">
         def update_simplex(simplex): 
-        <ol style="font-family:'Courier New'">
+        <ol class="code">
             <li>if simplex only has two points (is a line):
                 <ol>
                     <li>dir = direction from the line to the origin</li>
@@ -187,16 +196,16 @@
     </div>
 
     <div class="shapes">
-      <fieldset class="shape" style="border-color:#4c9be8">
-        <legend style="color:#4c9be8">Shape A</legend>
+      <fieldset class="shape shape-a">
+        <legend>Shape A</legend>
         <label>Shape <select id="a-kind-2d"></select></label>
         <label>x <input type="number" id="a-x-2d" step="0.1"></label>
         <label>y <input type="number" id="a-y-2d" step="0.1"></label>
         <label>Size <input type="number" id="a-size-2d" step="0.1" min="0.1"></label>
         <label>Rotate&deg; <input type="number" id="a-rot-2d" step="5"></label>
       </fieldset>
-      <fieldset class="shape" style="border-color:#ff9f43">
-        <legend style="color:#ff9f43">Shape B</legend>
+      <fieldset class="shape shape-b">
+        <legend>Shape B</legend>
         <label>Shape <select id="b-kind-2d"></select></label>
         <label>x <input type="number" id="b-x-2d" step="0.1"></label>
         <label>y <input type="number" id="b-y-2d" step="0.1"></label>
@@ -205,11 +214,12 @@
       </fieldset>
     </div>
     
-    <div style="display: flex; gap: 20px;">
-      <div id="scene2d" class="jxgbox" style="flex: 3; min-width: 0; aspect-ratio: 1/1;"></div>
+    <p class="hint" id="hint">Edit a shape's fields, or drag it in the 2D view. Any change restarts the run.</p>
+    <div class="demo-row">
+      <div id="scene2d" class="jxgbox"></div>
 
-      <div style="flex: 1; min-width: 0;">
-        <p id="status-2d">Press Step or Run to begin.</p>
+      <div class="demo-side">
+        <p id="status-2d"></p>
         <div id="result-2d" role="status"></div>
       </div>
     </div>
@@ -231,8 +241,8 @@
     </div>
 
     <div class="shapes">
-      <fieldset class="shape" style="border-color:#4c9be8">
-        <legend style="color:#4c9be8">Shape A</legend>
+      <fieldset class="shape shape-a">
+        <legend>Shape A</legend>
         <label>Shape <select id="a-kind"></select></label>
         <label>x <input type="number" id="a-x" step="0.1"></label>
         <label>y <input type="number" id="a-y" step="0.1"></label>
@@ -240,8 +250,8 @@
         <label>Size <input type="number" id="a-size" step="0.1" min="0.1"></label>
         <label>Rotate&deg; <input type="number" id="a-rot" step="5"></label>
       </fieldset>
-      <fieldset class="shape" style="border-color:#ff9f43">
-        <legend style="color:#ff9f43">Shape B</legend>
+      <fieldset class="shape shape-b">
+        <legend>Shape B</legend>
         <label>Shape <select id="b-kind"></select></label>
         <label>x <input type="number" id="b-x" step="0.1"></label>
         <label>y <input type="number" id="b-y" step="0.1"></label>
@@ -251,9 +261,14 @@
       </fieldset>
     </div>
     <p class="hint" id="hint">Edit a shape's fields, or drag it in the 3D view. Any change restarts the run.</p>
-    <div id="scene3d"></div>
-    <p id="status"></p>
-    <div id="result" role="status"></div>
+    <div class="demo-row">
+      <div id="scene3d"></div>
+
+      <div class="demo-side">
+        <p id="status"></p>
+        <div id="result" role="status"></div>
+      </div>
+    </div>
   </section>
 
   <script type="module" src="compiled/app.js"></script>
