@@ -13,7 +13,7 @@ const COLOR = {
   simplex: 0x4cd964,
   hit: 0xff4d4d,
   newPoint: 0xffe14d,
-  aminusb: 0x000000,
+  aminusb: 0x3d3d3d,
   direction: 0xff7bd5,
   origin: 0xffffff,
 };

@@ -52,7 +52,7 @@ function update() {
     discovered: session.discovered,
   });
   $(`status${elem2D}`).textContent = step
-    ? `Step ${session.stepNumber}:\n${step.message}`
+    ? `Step ${session.stepNumber}: \n${step.message}`
     : "Press Step or Run to begin.";
   const result = $(`result${elem2D}`);
   if (step && step.collision !== null) {

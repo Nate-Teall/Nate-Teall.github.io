@@ -123,7 +123,7 @@ export class Scene2D {
                     'segment',
                     [[0,0], normalize(step.direction)],
                     {
-                        strokeColor: "purple",
+                        strokeColor: "pink",
                         lastArrow: true,
                         fixed: true
                     }
@@ -147,12 +147,12 @@ export class Scene2D {
                     'segment',
                     [step.newPoint.a, step.newPoint.b],
                     {
-                        color: "black",
+                        color: "grey",
                         dash: 2,
                         strokeWidth: 3,
                         fixed:true,
-                        point1: {visible:true, color: "black", size: 1, fixed: true},
-                        point2: {visible:true, color: "black", size: 1, fixed: true}
+                        point1: {visible:true, color: "grey", size: 1, fixed: true},
+                        point2: {visible:true, color: "grey", size: 1, fixed: true}
                     }
                 );
             }

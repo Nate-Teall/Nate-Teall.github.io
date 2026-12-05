@@ -261,7 +261,7 @@ export function* gjk(a, b) {
     newPoint: simplex[0],
     collision: null,
     message:
-      "Pick an arbitrary direction and take the first support point. Most algorithms just pick the x-axis. With our direction we find the furthest point in A minus the furtherst point in B in the opposite direction, and subtract them to get a point A - B to start our simplex. The yellow point is our next point for the simplex, and the black line shows the points on A and B that it came from.",
+      "Pick an arbitrary direction and take the first support point. Most algorithms just pick the x-axis. \n\nWith our direction we find the furthest point in A minus the furthest point in B in the opposite direction, and subtract them to get a point A - B to start our simplex. \n\nThe pink vector is the direction we search in, the yellow point is our next point for the simplex, and the grey line shows the points on A and B that it came from.",
   };
   for (let iter = 1; iter <= maxIter; iter++) {
     // Origin coincides with a simplex vertex: shapes touch.
@@ -301,7 +301,7 @@ export function* gjk(a, b) {
       newPoint: p,
       collision: null,
       message:
-        "For every furture search direction we look towards the origin. For a point, this is just towards the origin. For a line segment, this is perpendicular to the line segment. For a triangle, this is the normal of the triangle. For a tetrahedron, this is the normal of the face that is closest to the origin. Using this direction, we find the furthest point in A - the furtherst point in B in the opposite direction, and subtract them to get A - B.",
+        "For every furture search direction we look towards the origin. \n\nFor a point, this is just towards the origin. For a line segment, this is perpendicular to the line segment. For a triangle, this is the normal of the triangle. For a tetrahedron, this is the normal of the face that is closest to the origin. \n\nUsing this direction, we find the furthest point in A - the furthest point in B in the opposite direction, and subtract them to get A - B.",
     };
     const r = updateSimplex(simplex, dim, eps);
     simplex = r.simplex;
