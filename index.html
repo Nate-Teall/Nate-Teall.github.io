@@ -167,6 +167,7 @@
       </fieldset>
     </div>
     
+    <p class="hint" id="hint">Edit a shape's fields, or drag it in the 2D view. Any change restarts the run.</p>
     <div style="display: flex; gap: 20px;">
       <div id="scene2d" class="jxgbox" style="flex: 3; min-width: 0; aspect-ratio: 1/1;"></div>
 
@@ -213,9 +214,14 @@
       </fieldset>
     </div>
     <p class="hint" id="hint">Edit a shape's fields, or drag it in the 3D view. Any change restarts the run.</p>
-    <div id="scene3d"></div>
-    <p id="status"></p>
-    <div id="result" role="status"></div>
+    <div style="display: flex; gap: 20px;">
+      <div id="scene3d" style="flex: 3; min-width: 0; aspect-ratio: 1/1;"></div>
+
+      <div style="flex: 1; min-width: 0;">
+        <p id="status"></p>
+        <div id="result" role="status"></div>
+      </div>
+    </div>
   </section>
 
   <script type="module" src="compiled/app.js"></script>

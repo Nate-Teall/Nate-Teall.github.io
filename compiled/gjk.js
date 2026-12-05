@@ -261,7 +261,7 @@ export function* gjk(a, b) {
     newPoint: simplex[0],
     collision: null,
     message:
-      "Pick an arbitrary direction and take the first support point. Most algorithms just pick the x-axis. With our direction we find the furthest point in A minus the furtherst point in B in the opposite direction, and subtract them to get a point A - B to start our simplex.",
+      "Pick an arbitrary direction and take the first support point. Most algorithms just pick the x-axis. With our direction we find the furthest point in A minus the furtherst point in B in the opposite direction, and subtract them to get a point A - B to start our simplex. The yellow point is our next point for the simplex, and the black line shows the points on A and B that it came from.",
   };
   for (let iter = 1; iter <= maxIter; iter++) {
     // Origin coincides with a simplex vertex: shapes touch.
